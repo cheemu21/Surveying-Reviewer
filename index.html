@@ -181,6 +181,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
   <a href="#l4">4 · Angles</a>
   <a href="#l5">5 · Traverse</a>
   <a href="#exam">Checklist</a>
+  <a href="#quiz">Quiz</a>
   <span class="spacer"></span>
   <button class="quizbtn" id="quizToggle" type="button" aria-pressed="false">Quiz mode: off</button>
 </nav>
@@ -868,6 +869,71 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
     </div>
   </div>
 </section>
+
+<section class="unit" id="quiz">
+  <style>
+  .qz-bar{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center}
+  .qz-tab{font:600 .9rem var(--f-display); padding:.45rem .85rem; border-radius:6px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; min-height:40px}
+  .qz-tab[aria-pressed="true"]{background:var(--accent); color:var(--bg); border-color:var(--accent)}
+  .qz-score{margin-left:auto; font:500 .9rem var(--f-mono); color:var(--muted)}
+  .qz-list{display:grid; gap:.75rem; counter-reset:qz}
+  .qz-q{background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:.9rem 1rem; display:grid; gap:.55rem}
+  .qz-q > p{font-weight:600}
+  .qz-q > p::before{counter-increment:qz; content:counter(qz) ". "; color:var(--accent); font-family:var(--f-mono)}
+  .qz-opts{display:grid; gap:.4rem}
+  .qz-o{text-align:left; font:inherit; font-size:.95rem; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:.55rem .75rem; cursor:pointer; min-height:44px}
+  .qz-o:hover:not(:disabled){border-color:var(--accent)}
+  .qz-o:disabled{cursor:default}
+  .qz-o.right{background:var(--ans-soft); border-color:var(--ans); font-weight:600}
+  .qz-o.wrong{background:var(--warn-soft); border-color:var(--warn); text-decoration:line-through}
+  .qz-fb{font-size:.92rem; color:var(--muted)}
+  .qz-fb b{color:var(--ink)}
+  .qz-reset{font:600 .85rem var(--f-display); padding:.45rem .85rem; border-radius:6px; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; min-height:40px}
+  </style>
+  <div class="unit-head">
+    <span class="no">TEST YOURSELF</span>
+    <h2>Final quiz</h2>
+    <p>Pick an answer to see right away if it's correct, with a short explanation. The terms come straight from the lectures; the problems use new numbers in the same style.</p>
+  </div>
+  <div class="block">
+    <div class="qz-bar" role="group" aria-label="Quiz section">
+      <button type="button" class="qz-tab" data-set="terms" aria-pressed="true">Terms (20)</button>
+      <button type="button" class="qz-tab" data-set="probs" aria-pressed="false">Problems (12)</button>
+      <button type="button" class="qz-reset" id="qzReset">Start over</button>
+      <span class="qz-score" id="qzScore" aria-live="polite"></span>
+    </div>
+    <div class="qz-list" id="qzList"></div>
+  </div>
+</section>
+<script id="qzData" type="application/json">{"terms": [{"q": "What is a bench mark (BM)?", "o": ["A temporary point between two setups", "A permanent mark with a known elevation used as a basis for measuring elevation", "The reference plane all elevations are measured from", "The first reading after the instrument is leveled"], "c": 1, "e": "A BM is permanent and has a known elevation. A temporary point is a turning point; the reference plane is the datum."}, {"q": "A backsight (BS) is…", "o": ["The first reading after the instrument is set up and leveled, taken on a point of known elevation", "The last reading before moving the instrument", "A reading on the point whose elevation you want", "The horizontal distance to the rod"], "c": 0, "e": "BS is the first reading on a known point, so it is added: HI = Elev + BS."}, {"q": "A foresight (FS) is…", "o": ["Always taken on a bench mark", "The second reading after setup, taken on the point whose elevation you want", "Added to the elevation to get the HI", "The reading on the middle crosshair only"], "c": 1, "e": "FS is subtracted from the HI: Elev = HI − FS."}, {"q": "What is a turning point (TP)?", "o": ["A point where the traverse changes direction", "The highest point of a leveling run", "An intermediate point between bench marks that provides a temporary point of known elevation", "A point used only in the two-peg test"], "c": 2, "e": "A TP links two setups: it gets an FS from one setup and a BS from the next."}, {"q": "The datum is…", "o": ["The reference plane to which elevations are referred", "A permanent bench mark", "The line of sight of the instrument", "The height of instrument"], "c": 0, "e": "Elevations are measured above (or below) the datum."}, {"q": "Why is double-rodded leveling used?", "o": ["It is faster than ordinary leveling", "It needs only one setup", "Two rods and two sets of turning points give two routes that check each other, for greater accuracy", "It removes the need for a bench mark"], "c": 2, "e": "The low (L) and high (H) routes are computed separately and should agree; the mean is adopted."}, {"q": "Trigonometric leveling finds difference in elevation from…", "o": ["Three crosshair readings", "A vertical angle and a horizontal distance, using the tangent", "Backsights and foresights only", "Latitudes and departures"], "c": 1, "e": "V = D tan α. It is used across rough or uneven terrain."}, {"q": "Three-wire leveling uses…", "o": ["Three instruments at once", "Three bench marks", "The upper, middle and lower crosshairs, averaged", "Three rods held at the same point"], "c": 2, "e": "Mean reading = (UR + MR + LR)/3; the hair spacing can also estimate distance."}, {"q": "What does the two-peg test check?", "o": ["Whether the rod is vertical", "Whether the instrument's line of sight is horizontal", "Whether the bench mark elevation is correct", "Whether the traverse closes"], "c": 1, "e": "It compares readings from different instrument positions to find collimation error."}, {"q": "In the two-peg test, why does the midway setup give the true difference in elevation?", "o": ["The instrument is level only at midway", "Both rods are the same distance away, so their errors are equal and cancel", "The rods are read more carefully", "Midway removes the need for a backsight"], "c": 1, "e": "Error = distance × tan θ. Equal distances → equal errors → they cancel in B − A."}, {"q": "A deflection angle is the angle between…", "o": ["Two lines, measured inside the traverse", "True north and magnetic north", "The extension of the preceding line and the next line", "The meridian and the line, always acute"], "c": 2, "e": "Interior angles lie inside the traverse; deflection angles are measured from the prolonged previous line."}, {"q": "A bearing is…", "o": ["An angle 0–360° measured clockwise from north", "An acute angle between the meridian and the line, with letters for the quadrant", "The angle between two traverse lines", "The angle between true and magnetic north"], "c": 1, "e": "Bearings never exceed 90° and always start with N or S, e.g. S 43° W."}, {"q": "An azimuth is…", "o": ["An angle measured clockwise from the north or south, 0–360°", "Always less than 90°", "Measured counterclockwise from east", "The same as a deflection angle"], "c": 0, "e": "Azimuths need no letters; the reference (N or S) must be stated."}, {"q": "Magnetic declination is the horizontal angle between…", "o": ["Two traverse lines", "True north and magnetic north", "The meridian and the parallel", "The line of sight and the horizontal"], "c": 1, "e": "It converts magnetic bearings to true bearings."}, {"q": "What is an open traverse?", "o": ["A traverse that forms a closed figure", "A traverse whose lines do not close geometrically, giving no check; often used underground", "A traverse with no angle measurements", "A traverse adjusted by the compass rule"], "c": 1, "e": "A closed traverse returns to its start (or a known point), so it can be checked."}, {"q": "Latitude is the projection of a line on the…", "o": ["East–west direction", "North–south direction", "Vertical direction", "Line of sight"], "c": 1, "e": "North latitudes are positive, south negative. Lat = L cos β."}, {"q": "Departure is the projection of a line on the…", "o": ["North–south direction", "Vertical direction", "East–west direction", "Meridian"], "c": 2, "e": "East departures are positive, west negative. Dep = L sin β."}, {"q": "The linear error of closure (LEC) is…", "o": ["The sum of all course lengths", "√[(ΣLat)² + (ΣDep)²], the distance error of a closed traverse", "The angle error of the traverse", "The difference between the largest and smallest course"], "c": 1, "e": "In a perfect closed traverse ΣLat = ΣDep = 0; what is left over is the error."}, {"q": "The compass rule distributes the error in proportion to…", "o": ["Each latitude and departure", "Each course's length", "The number of courses equally", "The interior angles"], "c": 1, "e": "Correction = −Σ(error) × L/P. The transit rule uses the size of each latitude/departure instead."}, {"q": "The transit rule distributes the error in proportion to…", "o": ["Each course's length", "The size of each latitude (for latitudes) and each departure (for departures)", "The bearings", "The perimeter only"], "c": 1, "e": "Correction = −ΣLat × |Lat|/Σ|Lat| (and the same for departures)."}], "probs": [{"q": "BM elevation = 100.00 m. BS on the BM = 1.25 m, FS on point X = 2.10 m. What is the elevation of X?", "o": ["103.35 m", "101.25 m", "99.15 m", "96.65 m"], "c": 2, "e": "HI = 100.00 + 1.25 = 101.25; Elev X = 101.25 − 2.10 = 99.15 m."}, {"q": "Three-wire backsight readings are 1.845, 1.620 and 1.395. What BS do you use?", "o": ["1.845", "1.620", "1.395", "0.450"], "c": 1, "e": "Mean = (1.845 + 1.620 + 1.395)/3 = 1.620."}, {"q": "Two-peg test, instrument midway between A and B: rod on A = 1.200, rod on B = 1.850. What is the true difference in elevation?", "o": ["0.650 m, B lower", "0.650 m, A lower", "3.050 m", "Cannot be found without a second setup"], "c": 0, "e": "Midway → errors cancel → 1.850 − 1.200 = 0.650 m. The larger reading means B is lower."}, {"q": "Two-peg test. Near A: A 1.400, B 2.020. Near B: A 0.880, B 1.540. True difference in elevation?", "o": ["0.620 m", "0.660 m", "0.640 m", "1.280 m"], "c": 2, "e": "Apparent: 0.620 and 0.660. True = (0.620 + 0.660)/2 = 0.640 m."}, {"q": "Convert an azimuth of 120° measured from the SOUTH to a bearing.", "o": ["S 60° E", "N 60° W", "S 60° W", "N 60° E"], "c": 1, "e": "From north: 120 + 180 = 300° → NW quadrant → 360 − 300 = 60° → N 60° W."}, {"q": "What is the azimuth from NORTH of a line with bearing S 35° E?", "o": ["35°", "145°", "215°", "325°"], "c": 1, "e": "SE quadrant: azimuth = 180° − 35° = 145°."}, {"q": "A course is 100 m long, bearing N 30° E. Latitude and departure?", "o": ["Lat +50.00, Dep +86.60", "Lat +86.60, Dep +50.00", "Lat −86.60, Dep +50.00", "Lat +86.60, Dep −50.00"], "c": 1, "e": "Lat = 100 cos 30° = +86.60 (N); Dep = 100 sin 30° = +50.00 (E)."}, {"q": "A closed traverse with perimeter 1000 m has error in latitude 0.30 m and in departure 0.40 m. LEC and relative error?", "o": ["0.70 m, 1/1429", "0.50 m, 1/2000", "0.50 m, 1/500", "0.25 m, 1/4000"], "c": 1, "e": "LEC = √(0.30² + 0.40²) = 0.50 m; RE = 0.50/1000 = 1/2000."}, {"q": "Compass rule: ΣLat = −0.60 m, perimeter 1500 m. What latitude correction does a 250 m course get?", "o": ["−0.10 m", "+0.10 m", "+0.60 m", "+0.04 m"], "c": 1, "e": "c = −(−0.60) × 250/1500 = +0.10 m. The correction has the opposite sign to the error."}, {"q": "DMD method: course 1 has departure +20.00, course 2 has departure −15.00. What is the DMD of course 2?", "o": ["+5.00", "+25.00", "+35.00", "−15.00"], "c": 1, "e": "DMD₁ = 20.00. DMD₂ = DMD₁ + Dep₁ + Dep₂ = 20 + 20 − 15 = 25.00."}, {"q": "Trig leveling: instrument 1.50 m above a station at elevation 20.00 m sights the top of a pole at a vertical angle of 10°, 50 m away horizontally. Elevation of the top?", "o": ["28.82 m", "30.32 m", "29.82 m", "21.50 m"], "c": 1, "e": "V = 50 tan 10° = 8.82 m. Elevation = 20.00 + 1.50 + 8.82 = 30.32 m."}, {"q": "What should the interior angles of a closed 6-sided traverse add up to?", "o": ["540°", "720°", "900°", "1080°"], "c": 1, "e": "(n − 2) × 180° = 4 × 180° = 720°."}]}</script>
+<script>
+{
+  const D=JSON.parse(document.getElementById('qzData').textContent);
+  const list=document.getElementById('qzList'), score=document.getElementById('qzScore');
+  let set='terms', st={terms:{}, probs:{}};  // question index -> picked option
+  const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function upd(){const a=st[set], ks=Object.keys(a), n=ks.length, r=ks.filter(i=>a[i]===D[set][i].c).length; score.textContent=n?`Score: ${r} / ${n} answered of ${D[set].length}`:`${D[set].length} questions`;}
+  function render(){
+    list.innerHTML=D[set].map((x,i)=>`<div class="qz-q" data-i="${i}"><p>${esc(x.q)}</p><div class="qz-opts">${x.o.map((o,j)=>`<button type="button" class="qz-o" data-j="${j}">${String.fromCharCode(65+j)}. ${esc(o)}</button>`).join('')}</div><p class="qz-fb" hidden></p></div>`).join('');
+    Object.keys(st[set]).forEach(i=>show(+i,st[set][i]));
+    upd();
+  }
+  function show(i,j){
+    const x=D[set][i], box=list.querySelector(`.qz-q[data-i="${i}"]`); if(!box) return;
+    box.querySelectorAll('.qz-o').forEach((b,k)=>{b.disabled=true; if(k===x.c) b.classList.add('right'); else if(k===j) b.classList.add('wrong');});
+    const fb=box.querySelector('.qz-fb'); fb.hidden=false;
+    fb.innerHTML=(j===x.c?'<b>Correct.</b> ':'<b>Not quite — the answer is '+String.fromCharCode(65+x.c)+'.</b> ')+esc(x.e);
+  }
+  list.addEventListener('click',e=>{
+    const b=e.target.closest('.qz-o'); if(!b||b.disabled) return;
+    const i=+b.closest('.qz-q').dataset.i, j=+b.dataset.j;
+    st[set][i]=j; show(i,j); upd();
+  });
+  document.querySelectorAll('.qz-tab').forEach(t=>t.addEventListener('click',()=>{set=t.dataset.set; document.querySelectorAll('.qz-tab').forEach(u=>u.setAttribute('aria-pressed',u===t?'true':'false')); render();}));
+  document.getElementById('qzReset').addEventListener('click',()=>{st[set]={}; render();});
+  render();
+}
+</script>
 
 <footer>
   <p>Built from the lecture slides: Lecture 3 Measurement of Vertical Distances, Lecture 4 Angle and Direction Measurement, Lecture 5 Traversing Principles. Problems use the lecture's own data; examples the slides left unsolved (two-peg tests, angle conversion, compass and transit adjustments, DMD and DPD areas) were worked out here and every number was checked by calculation.</p>
